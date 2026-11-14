@@ -59,8 +59,7 @@ const Clients: React.FC = () => {
     ? testimonies[Math.min(shown, testimonies.length - 1)]
     : null;
 
-  // Each layer fades up once 40% of it is on screen, and again every time it
-  // comes back. The order is the point: the heading, then what the client said,
+  // Each layer fades up the first time it comes on screen. The order is the point: the heading, then what the client said,
   // then who they are. The clients arrive from a fetch, so none of these exist
   // on first render — hence the dependency.
   const titleRef = useRevealOnView<HTMLHeadingElement>({

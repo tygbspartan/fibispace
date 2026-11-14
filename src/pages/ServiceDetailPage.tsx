@@ -268,6 +268,7 @@ const ServiceDetailPage: React.FC = () => {
                 <button
                   key={item.id}
                   onClick={() => navigate(`/services/${item.slug}`)}
+                  data-cursor="Explore"
                   className="group flex items-center gap-2.5 text-left"
                   style={{
                     fontFamily: INTER,

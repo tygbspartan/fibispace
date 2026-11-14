@@ -130,8 +130,13 @@ const NavbarNew: React.FC = () => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setAtFooter(entry.isIntersecting);
-        if (entry.isIntersecting) setIsOpen(false);
+        // Only once the reader has scrolled down to it. A page that opens
+        // short — the projects page while its projects are still loading —
+        // has its footer on screen at the top, and hiding the bar then made
+        // it slide up and straight back down once the content arrived.
+        const reached = entry.isIntersecting && window.scrollY > 0;
+        setAtFooter(reached);
+        if (reached) setIsOpen(false);
       },
       // Shrink the root from the bottom so this fires once the footer has
       // properly arrived, not the instant its first pixel appears.
@@ -188,6 +193,7 @@ const NavbarNew: React.FC = () => {
               return (
                 <button
                   key={link.name}
+                  data-cursor={link.menu ? "Explore" : undefined}
                   // Services opens the panel and goes nowhere. Hovering any
                   // other link closes it, so moving along the bar dismisses it.
                   onClick={link.menu ? openMenu : () => go(link.path)}

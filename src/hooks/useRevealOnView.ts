@@ -69,9 +69,9 @@ interface ViewOptions {
 }
 
 /**
- * The shared machinery: watch an element, play the given keyframes when it
- * arrives, and cancel them when it leaves so the next arrival replays it.
- * Cancelling is what puts the inline starting state back.
+ * The shared machinery: watch an element and play the given keyframes the
+ * first time it arrives. It then stays revealed — scrolling back past content
+ * that has already been read should not make it vanish and replay.
  */
 function useAnimateOnView<T extends HTMLElement>(
   frames: (gentle: boolean) => Keyframe[],
@@ -84,6 +84,11 @@ function useAnimateOnView<T extends HTMLElement>(
   }: ViewOptions,
 ) {
   const ref = useRef<T>(null);
+  // The element whose entrance has started, once one has. Kept across
+  // re-runs: a heading that exists while its section is still loading starts
+  // revealing then, and cancelling it when the data lands made it snap back
+  // to invisible and fade in a second time.
+  const revealed = useRef<T | null>(null);
 
   useEffect(() => {
     const node = ref.current;
@@ -95,36 +100,38 @@ function useAnimateOnView<T extends HTMLElement>(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    let animation: Animation | null = null;
+    if (revealed.current) {
+      // Same element: its entrance is already under way or done — leave it.
+      if (revealed.current === node) return;
+      // Re-rendered into a new element after it has been seen: show it as it
+      // was, rather than playing the entrance again.
+      node.animate(frames(gentle).slice(-1), { duration: 0, fill: "forwards" });
+      revealed.current = node;
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          if (animation) return;
-          animation = node.animate(frames(gentle), {
-            duration,
-            delay: REVEAL_DELAY + delay,
-            easing: REVEAL_EASE,
-            // Holds both ends: the starting frame through the delay, and the
-            // finished state afterwards so the inline style never returns.
-            fill: "both",
-          });
-          return;
-        }
-
-        if (animation) {
-          animation.cancel();
-          animation = null;
-        }
+        if (!entry.isIntersecting) return;
+        node.animate(frames(gentle), {
+          duration,
+          delay: REVEAL_DELAY + delay,
+          easing: REVEAL_EASE,
+          // Holds both ends: the starting frame through the delay, and the
+          // finished state afterwards so the inline style never returns.
+          fill: "both",
+        });
+        revealed.current = node;
+        // Seen once is seen: nothing left to watch for.
+        observer.disconnect();
       },
       { threshold, rootMargin: REVEAL_MARGIN },
     );
 
     observer.observe(node);
-    return () => {
-      observer.disconnect();
-      if (animation) animation.cancel();
-    };
+    // Only the watching stops here, never the entrance: cancelling it is what
+    // put the element back to its hidden starting state.
+    return () => observer.disconnect();
     // delay, duration and threshold belong here: the observer closes over
     // them, so a caller that changes its delay — a step whose place in the row
     // changes when the grid goes from four columns to two — would otherwise
@@ -145,7 +152,7 @@ interface RevealOptions extends ViewOptions {
   blur?: number;
 }
 
-/** Fades an element up whenever it comes into view. */
+/** Fades an element up the first time it comes into view. */
 export function useRevealOnView<T extends HTMLElement>({
   pop = false,
   rise = REVEAL_RISE,

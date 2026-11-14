@@ -5,6 +5,7 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import { useEffect, useState } from "react";
 import LoadingOverlay from "./components/LoadingOverlay";
+import CursorFollower from "./components/CursorFollower";
 
 // Import Admin Components
 import { AuthProvider } from "./admin/context/AuthContext";
@@ -273,6 +274,7 @@ const Main = () => {
           </main>
         </div>
       )}
+      <CursorFollower />
     </AuthProvider>
   );
 };

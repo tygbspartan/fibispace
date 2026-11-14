@@ -83,9 +83,9 @@ const CARD_STEP = 85;
 // let the heading, the line under it and the pills all arrive first.
 const CARD_LEAD = 260;
 // How much of a card has to be showing before it reveals, and how little before
-// it resets. Two different numbers on purpose: with a single boundary, a card
-// parked exactly on it flickers in and out as the page moves a pixel either
-// way. The dead band between them is where nothing happens.
+// a card still waiting in the queue is dropped from it. Two different numbers
+// on purpose: with a single boundary, a card parked exactly on it would be
+// queued and dropped as the page moves a pixel either way.
 const CARD_IN = 0.15;
 const CARD_OUT = 0.02;
 // The cards arrive the same way everything else on the page does: a fade and
@@ -258,16 +258,11 @@ const Projects: React.FC<ProjectsProps> = ({
             return;
           }
 
-          // Between the two boundaries, leave it exactly as it is.
+          // Gone before its turn came: take it off the queue so it doesn't
+          // appear behind the reader's back. A card already shown stays shown
+          // — scrolling past content shouldn't make it vanish and replay.
           if (ratio > CARD_OUT) return;
-
           clear(index);
-          setAnimatedCards((prev) => {
-            if (!prev.has(index)) return prev;
-            const next = new Set(prev);
-            next.delete(index);
-            return next;
-          });
         },
         // Both boundaries have to be in the list, or there is no callback at
         // the moment either one is crossed.
@@ -428,6 +423,7 @@ const Projects: React.FC<ProjectsProps> = ({
                     cardRefs.current[index] = el;
                   }}
                   onClick={() => handleProjectClick(project)}
+                  data-cursor="View"
                   onPointerMove={(e) => tiltTo(index, e)}
                   onPointerLeave={() => resetTilt(index)}
                   className="relative group cursor-pointer"

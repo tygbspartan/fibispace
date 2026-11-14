@@ -188,6 +188,7 @@ const ContactPage: React.FC = () => {
             <div className="mt-12 lg:mt-auto lg:pt-16">
               <a
                 href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                data-cursor="Call us"
                 className="inline-flex items-center gap-4 md:gap-5 group"
               >
                 <span className="w-7 h-7 md:w-9 md:h-9 shrink-0 rounded-full bg-primary/10 text-primary grid place-items-center transition-colors group-hover:bg-primary group-hover:text-white">

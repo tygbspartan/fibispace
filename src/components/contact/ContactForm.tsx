@@ -173,6 +173,7 @@ const ContactForm: React.FC = () => {
       <button
         type="submit"
         disabled={loading}
+        data-cursor-disabled="Sending…"
         className="group mt-6 flex md:inline-flex w-full md:w-fit justify-center items-center gap-2 rounded-full bg-black text-white px-5 py-3 md:px-6 md:py-3 text-[12px] md:text-[13px] hover:bg-black/80 transition-colors disabled:opacity-60"
         style={{ fontFamily: MONTSERRAT, fontWeight: 600 }}
       >
