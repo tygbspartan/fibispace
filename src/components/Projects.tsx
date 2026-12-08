@@ -25,10 +25,11 @@ const CATEGORY_LABELS: Record<string, string> = {
 // The two filters are now the project's own stored type rather than a
 // grouping of its categories: a website project that also used SMM was landing
 // under Digital Marketing, and nothing could say otherwise. The ids are the
-// stored enum values, so a tab matches a project directly.
+// stored enum values, so a tab matches a project directly. Websites come
+// first: they are what the section opens on.
 const TABS = [
-  { id: "digital_marketing", label: "Digital Marketing" },
   { id: "website", label: "Websites" },
+  { id: "digital_marketing", label: "Digital Marketing" },
 ];
 
 // Same scale as a Services title, so the two sections read as a set.
@@ -36,8 +37,11 @@ const HEADING_SIZE =
   "text-[28px] md:text-[32px] xl:text-[40px] 2xl:text-[58px] slg:text-[72px]";
 const TAB_SIZE = "text-[11px] sm:text-[12px] lg:text-[13px] wide:text-[14px]";
 // A ratio, not a set of heights: the card keeps the same shape at every width
-// rather than getting taller or squatter as the column resizes.
+// rather than getting taller or squatter as the column resizes. Website
+// projects are shown as 16:9 device mockups (3200×1800), so their cards take
+// that shape and the whole mockup fits without cropping.
 const IMAGE_RATIO = "aspect-[5/4]";
+const WEBSITE_RATIO = "aspect-[16/9]";
 const TITLE_SIZE = "text-[14px] md:text-[17px] lg:text-[22px] wide:text-[24px]";
 const CATEGORY_SIZE =
   "text-[11px] md:text-[12px] lg:text-[15px] wide:text-[16px]";
@@ -210,10 +214,10 @@ const Projects: React.FC<ProjectsProps> = ({
   // at the same moment as the first. A card scrolled to on its own still
   // appears immediately, because the queue has emptied by then.
   //
-  // Leaving the screen puts a card back to its hidden state, so scrolling away
-  // and back plays it again. That also unmounts the sweep and the orbiting
-  // light, which is what lets their CSS animations restart — a paused element
-  // that is never removed will not replay.
+  // A card that has appeared stays: scrolling away and back does not replay it.
+  // Changing tab clears them, so the new set cascades in. That also unmounts
+  // the sweep and the orbiting light, which is what lets their CSS animations
+  // restart — a paused element that is never removed will not replay.
   useEffect(() => {
     if (loading || visible.length === 0) return;
 
@@ -454,7 +458,9 @@ const Projects: React.FC<ProjectsProps> = ({
                   >
                     {/* Project Image */}
                     <div
-                      className={`relative overflow-hidden rounded-[10px] mb-4 w-full ${IMAGE_RATIO}`}
+                      className={`relative overflow-hidden rounded-[10px] mb-4 w-full ${
+                        project.projectType === "website" ? WEBSITE_RATIO : IMAGE_RATIO
+                      }`}
                       style={{ boxShadow: CARD_SHADOW }}
                     >
                       <img
