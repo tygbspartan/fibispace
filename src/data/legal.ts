@@ -131,7 +131,7 @@ export const LEGAL: Record<string, LegalDoc> = {
       {
         heading: "About our services",
         blocks: [
-          "The website describes the services we offer, including social media marketing, UI/UX and website design, graphic design, website development, search engine optimization, advertisement and commercial production, event management and product photography. Descriptions on the website are for general information and do not form an offer or a contract.",
+          "The website describes the services we offer, including social media marketing, UI/UX and website design, graphic design, website and software development, search engine optimization, advertisement and commercial production, event management and product photography. Descriptions on the website are for general information and do not form an offer or a contract.",
         ],
       },
       {

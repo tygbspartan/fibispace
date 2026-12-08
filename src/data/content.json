@@ -159,12 +159,12 @@
     },
     {
       "id": 4,
-      "title": "Website Development",
-      "subtitle": "Custom, mobile-ready and search engine optimized websites built to perform.",
-      "description": "We build custom, mobile-ready, and search engine optimized websites that help your business thrive online and convert visitors into loyal customers.",
+      "title": "Website and Software Development",
+      "subtitle": "Custom websites and software — mobile-ready, search engine optimized and built to perform.",
+      "description": "We build custom, mobile-ready, search engine optimized websites and software that help your business thrive online and convert visitors into loyal customers.",
       "bg-color": "#F8F8F8",
       "slug": "web-development",
-      "shortTitle": "Web Development",
+      "shortTitle": "Website & Software Development",
       "image": "/assets/Services/WebDev.png",
       "banner": "/assets/Services/placeholder.png",
       "method": {
@@ -383,7 +383,7 @@
     "items": [
       {
         "question": "What services does Fibi Space Provide?",
-        "answer": "We cover brand strategy, design, web development and digital marketing. Most clients come to us for one of them and stay for the rest, so the work is set up to hand over cleanly between them."
+        "answer": "We cover brand strategy, design, website and software development and digital marketing. Most clients come to us for one of them and stay for the rest, so the work is set up to hand over cleanly between them."
       },
       {
         "question": "How long does a project take?",

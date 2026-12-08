@@ -15,7 +15,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   smm: "SMM",
   graphic_design: "Graphic Design",
   ui_ux: "UI/UX",
-  web_development: "Web Development",
+  web_development: "Website & Software Development",
   seo: "SEO",
   ad_commercial: "Advertisement",
   event_management: "Event Management",

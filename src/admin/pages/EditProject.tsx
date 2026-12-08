@@ -37,7 +37,7 @@ const EditProject: React.FC = () => {
     { value: "smm", label: "Social Media Marketing" },
     { value: "graphic_design", label: "Custom Graphic Design" },
     { value: "ui_ux", label: "UI/UX" },
-    { value: "web_development", label: "Web Design and Development" },
+    { value: "web_development", label: "Website and Software Development" },
     { value: "seo", label: "Search Engine Optimization" },
     { value: "ad_commercial", label: "Advertisement and Commercial" },
     { value: "event_management", label: "Event Management" },
